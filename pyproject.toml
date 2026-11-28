@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "sottovoce"
 version = "0.3.0"
 description = "Editable PowerPoint from your templates, photos, and prompts"
 readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "LICENSES/legacy-MIT.txt", "NOTICE.md"]
 requires-python = ">=3.10"
 dependencies = ["python-pptx>=1.0", "Pillow>=10"]
 

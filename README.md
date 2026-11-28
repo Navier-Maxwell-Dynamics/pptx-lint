@@ -1,7 +1,7 @@
 # Sottovoce
 
 [![CI](https://github.com/Navier-Maxwell-Dynamics/sottovoce/actions/workflows/ci.yml/badge.svg)](https://github.com/Navier-Maxwell-Dynamics/sottovoce/actions/workflows/ci.yml)
-[![MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
 Sottovoce 取自意大利音乐术语 *sotto voce*，意为轻声演奏或演唱。用已有模板和本机图片生成可编辑的 PowerPoint，画面上留主张与证据，讲解放进演讲者备注。
@@ -64,4 +64,10 @@ python -m unittest discover -s tests -v
 python pptx_lint/tools/test_ppt_tools.py
 ```
 
-相关资料见[标题句式](docs/ppt-title-patterns.md)、[五条铁律](docs/PPT五条铁律_最高命令.md)、[视觉手法库](docs/PPT高级感_手法库与关键词.md)、[转场与动画参数](docs/PPT动画转场_实测能力与铁律.md)和[历史制作流程](docs/ppt-generation.md)。许可见 [MIT](LICENSE)，素材来源见 [NOTICE](NOTICE.md)。
+相关资料见[标题句式](docs/ppt-title-patterns.md)、[五条铁律](docs/PPT五条铁律_最高命令.md)、[视觉手法库](docs/PPT高级感_手法库与关键词.md)、[转场与动画参数](docs/PPT动画转场_实测能力与铁律.md)和[历史制作流程](docs/ppt-generation.md)。
+
+## 许可证
+
+当前 Sottovoce 软件按 **AGPL-3.0-only** 发布，允许商用和收费托管。若修改软件并让用户通过网络与修改版交互，第 13 条要求在服务中显著提供免费获取该运行版本对应源代码的入口。[许可证全文](LICENSE)
+
+此前按 MIT 发布的副本继续享有原授权。原版权声明、文档许可和素材来源见 [NOTICE](NOTICE.md)。

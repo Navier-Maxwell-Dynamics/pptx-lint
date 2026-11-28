@@ -18,16 +18,8 @@
 `examples/studio-template.pptx` 由 `examples/make_studio_template.py` 生成，示例方案为虚构场景。`assets/studio-cover.jpg` 由图像生成模型创作，`assets/studio-preview.png` 由示例成稿渲染得到。
 `assets/sottovoce-*.jpg` 为生成式背景图，`assets/sottovoce-preview.png` 由 `examples/sottovoce-demo.pptx` 在 PowerPoint 渲染得到。示例引用本机的 Noto Serif SC 和等线字体，仓库只分发背景图与演示文件。
 
-## 引用
+## 许可证与署名
 
-如果这些检查项对你有帮助，引用本仓库即可；文档采用 CC BY 4.0，转载保留出处。
-
-## 许可说明（给人看的版本）
-
-本仓库代码与文档统一采用 **MIT**：
-
-- 可以随便用、随便改、商用也行；
-- 只有一个条件：保留版权声明（LICENSE 里的那段）；
-- 不提供担保——用坏了不负责。
-
-之所以不用 GPL：GPL 要求你把改动也开源，很多人会因此不敢用。MIT 对使用者最省事。
+- 当前 Sottovoce 软件按 [GNU Affero General Public License v3.0 only（AGPL-3.0-only）](LICENSE) 发布。
+- 此前按 MIT 发布的版本继续沿用原授权。复制或分发其中的 MIT 代码时，保留 [原版权与许可声明](LICENSES/legacy-MIT.txt)。
+- 仓库文档继续以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供，转载或改编时保留署名并标明改动。
