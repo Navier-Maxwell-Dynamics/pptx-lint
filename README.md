@@ -98,7 +98,6 @@ python pptx_lint/tools/ppt_qc.py examples/demo.pptx
 - `PPT高级感_手法库与关键词.md` 手法清单
 - `PPT动画转场_实测能力与铁律.md` 转场与动画实测参数
 - `ppt-title-patterns.md` 标题句式
-- `PPT模板包技巧库.md` 商用模板的版式语汇与参数（只讲方法，不含模板文件）
 - `PPT自动填充.md` 用槽位表把内容填进模板
 
 > 文档里提到的具体模板**不在本仓库**：那批模板是购买的商用素材，不随仓库分发。仓库只提供方法、参数与脚本。
