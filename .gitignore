@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pptx
+!examples/demo.pptx
+.venv/
+build/
+dist/
+*.egg-info/
+.DS_Store
+Thumbs.db
