@@ -3,7 +3,7 @@
 ## 代码
 
 本仓库 `pptx_lint/tools/` 下的脚本为原创，基于 `python-pptx`（MIT）与 `Pillow`（HPND）。
-不包含任何 Office 宏、COM 自动化依赖，也不会联网。
+本仓库不包含 Office 宏。离线生成与静态检查在本机完成。在线生成会向所选服务发送写作要求、配图提示或参考截图。自动导出 PPTX 样页及部分渲染检查可使用 Windows PowerPoint COM。
 
 ## 方法与参数
 
@@ -15,6 +15,7 @@
 
 仓库不含任何真实汇报文件、企业或学校内部资料、个人照片与姓名。
 `examples/demo.pptx` 由 `examples/make_demo.py` 现场生成，内容为占位文字。
+`examples/studio-template.pptx` 由 `examples/make_studio_template.py` 生成，示例方案为虚构场景。`assets/studio-cover.jpg` 由图像生成模型创作，`assets/studio-preview.png` 由示例成稿渲染得到。
 
 ## 引用
 
