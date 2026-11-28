@@ -4,6 +4,8 @@ __pycache__/
 !examples/demo.pptx
 !examples/studio-template.pptx
 !examples/studio-output.pptx
+!examples/sottovoce-demo.pptx
+!examples/sottovoce-template.pptx
 pptx_lint/tools/_qc_fixture.png
 .venv/
 build/

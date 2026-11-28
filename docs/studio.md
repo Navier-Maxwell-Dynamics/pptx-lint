@@ -2,15 +2,23 @@
 
 ## 把模板交给工具
 
-- **PPTX 样页。** `pptx-lint inspect template.pptx` 显示画布、样页编号、候选图片区域以及可读取的字体和颜色。生成时可复用样页，继承母版及适用的版式和背景。放在单页上的装饰性自选图形可在 PowerPoint 选择窗格中改名为 `pptx-lint:keep 名称`，生成时会复制。原页上的其余文字、图片、图表和动画按参考处理，输出使用新编排的内容。原模板文件保持原样。
+- **PPTX 样页。** `sottovoce inspect template.pptx` 显示画布、样页编号、候选图片区域及可读取的字体和颜色。生成时可复用样页、母版和背景。可在 PowerPoint 选择窗格中把装饰性自选图形命名为 `sottovoce:keep 名称`，生成时会复制。原页其他文字、图片、图表和动画作为参考，成稿使用新内容。
 - **PPTX 和截图。** 给 `--vision-model` 时，跨平台可用一个或多个 `--reference slide.png`，依次对应 PPTX 的前几张样页。Windows 安装 PowerPoint 后，可用 `python -m pip install '.[powerpoint]'` 安装导出支持。此时省略 `--reference` 会自动渲染前四张样页供模型分析。
 - **纯截图模板。** 重复 `--template screenshot.png` 可传多张同画布比例的截图，并用 `--vision-model` 读取构图、颜色和对齐。只根据布局规范重建可编辑对象。样图中的文字、标志和图表不会自动转录。可用 `--layout-map` 传入人工标注过的版式，无需视觉服务。
 
-自动取样不合适时，可移动区域或调整颜色。导出的方案 JSON 内同时包含 `layouts` 和 `slides`，可参考[示例方案](../examples/studio-plan.json)。每个版式使用唯一 `name`、从 `1` 开始的 `sample`，以及 `title`、`body` 和可选 `image` 四元组，单位为画布比例 `[左, 上, 宽, 高]`。还可给出 `alignment`（`left`、`center`、`right`）和六位色值 `foreground`、`background`。文字与图片区域需要彼此分开。
+导出的方案 JSON 同时包含 `layouts` 和 `slides`。每个版式使用唯一 `name`、从 `1` 开始的 `sample`，以及 `title`、`body` 和可选 `image` 四元组，单位为画布比例 `[左, 上, 宽, 高]`。文字与插图区域需要彼此分开。可按页设置 `role`（`cover`、`content`、`closing`），以 `alignment` 和 `body_alignment` 分别控制对齐，并用 `title_font`、`body_font`、`title_size`、`body_size`、`title_bold`、`body_gap` 控制字形和间距。字号与间距以磅为单位。字体由 PowerPoint 根据本机安装情况解析。具体写法见[照片示例方案](../examples/sottovoce-demo.json)。
+
+## 用本机图片做背景
+
+`--background` 应用于全稿，重复 `--background-page PAGE=FILE` 可覆盖各页。图片按画布比例居中裁切，写到 PowerPoint 的背景填充中，可在「设置背景格式」里替换。普通 `--image` 生成独立的插图对象。
+
+有人工版式或视觉模型版式时，默认保留其坐标。其它本机背景可自动寻找左、右或中间的低纹理区域，也可显式指定 `--photo-layout auto` 或 `--photo-layout fixed`。程序按文字区的背景采样检查对比度，必要时调整文字颜色或加半透明柔化层。`--save-plan` 保存最终坐标和字体，复用时再传入本机背景文件。
+
+`--generate-backgrounds` 搭配 `--image-model`，按方案里的 `background_prompt` 生成尚未指定本机背景的页面。背景提示包含预留文字区域，图片在 PowerPoint 中以背景填充保存。
 
 ## 用不同提示词控制内容
 
-写清受众、目的、事实材料、希望采取的行动和语言，例如招聘试点要写候选人流失与负责人，用电试点要写设备功率与时段。长材料可以保存为 UTF-8 文件，并用 `--prompt-file` 输入。每页建议一条主张，配 1–4 条支撑文字。未提供事实时，提示模型以建议或待验证的假设撰写。程序会检查可量化的格式问题，模型生成的事实和措辞需要人工复核。
+写清受众、目的、事实材料、希望采取的行动和语言。长材料可保存为 UTF-8 文件，并用 `--prompt-file` 输入。默认 `concise` 模式每页最多三条上屏文字，讲解放入 `speaker_notes`，在 PowerPoint 的演讲者备注中可见。`--copy-style detailed` 可使用四条正文。离线 `--plan` 默认使用详细模式的长度预算，传入 `--copy-style concise` 可按新版的简明规则校验。程序检查格式和字数，模型生成的事实与措辞需要人工复核。
 
 ## 选模型
 

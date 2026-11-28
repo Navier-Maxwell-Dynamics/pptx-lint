@@ -16,6 +16,7 @@
 仓库不含任何真实汇报文件、企业或学校内部资料、个人照片与姓名。
 `examples/demo.pptx` 由 `examples/make_demo.py` 现场生成，内容为占位文字。
 `examples/studio-template.pptx` 由 `examples/make_studio_template.py` 生成，示例方案为虚构场景。`assets/studio-cover.jpg` 由图像生成模型创作，`assets/studio-preview.png` 由示例成稿渲染得到。
+`assets/sottovoce-*.jpg` 为生成式背景图，`assets/sottovoce-preview.png` 由 `examples/sottovoce-demo.pptx` 在 PowerPoint 渲染得到。示例引用本机的 Noto Serif SC 和等线字体，仓库只分发背景图与演示文件。
 
 ## 引用
 
