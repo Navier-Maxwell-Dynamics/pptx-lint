@@ -110,6 +110,8 @@ python pptx_lint/tools/ppt_qc.py examples/demo.pptx
 
 - 解析基于 python-pptx，**不做渲染**。文字是否真的溢出、图片是否真的挡住字，最终仍要导图目视。
 - 组合形状（group）内部的元素不逐个检查。
+- `ppt_contrast.py` 需要 **Windows + 已安装 PowerPoint**：它调用 COM 把每页导出 PNG，再按文字框坐标取样算对比度。Linux/macOS 上没有替代实现，CI 里不跑它。
+
 - 中文字体名以你本机安装为准；文档里出现"思源宋体 CN Heavy"这类未安装字体时，脚本不会报错，但渲染会回退。
 
 ## 许可

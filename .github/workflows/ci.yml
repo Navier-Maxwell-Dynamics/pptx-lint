@@ -27,8 +27,9 @@ jobs:
           python -m compileall -q pptx_lint examples
       - name: QC (must pass)
         run: python pptx_lint/tools/ppt_qc.py examples/demo.pptx
-      - name: Contrast (must pass)
-        run: python pptx_lint/tools/ppt_contrast.py examples/demo.pptx
+      # 对比度检测依赖 PowerPoint COM 导出 PNG，Linux runner 上跑不了
+      # 本地（Windows + PowerPoint）请手动执行：
+      #   python pptx_lint/tools/ppt_contrast.py your.pptx
       - name: Score (informational)
         run: python pptx_lint/tools/ppt_score.py examples/demo.pptx || true
       - name: Variety (informational)
