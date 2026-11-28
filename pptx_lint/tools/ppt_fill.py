@@ -5,7 +5,7 @@
 
 deck.json：
 {
-  "template": "D:\\...\\模板8.pptx",
+  "template": "D:\\...\\your-template.pptx",
   "output":   "D:\\...\\成品.pptx",
   "slides": [
     {"use": 1, "role": "cover", "title": "主标题", "subtitle": "副标题", "meta": "2026 年 11 月"},
