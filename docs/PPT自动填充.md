@@ -9,7 +9,7 @@
 
 ```powershell
 $py = 'python'
-$T  = 'pptx_toolkit/tools'
+$T  = 'pptx_lint/tools'
 
 # 1) 选模板 + 排页序（可选，产出 deck.json 骨架）
 & $py -X utf8 "$T\ppt_plan.py" --pages 15 --need 目录页,章节页,谢谢页

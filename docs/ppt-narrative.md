@@ -104,10 +104,10 @@
 $py = 'python'
 
 # 1) 打分（8 项指标 + 硬缺陷）
-& $py -X utf8 'pptx_toolkit/tools\ppt_score.py' 你的.pptx --verbose
+& $py -X utf8 'pptx_lint/tools\ppt_score.py' 你的.pptx --verbose
 
 # 2) 渲染前体检（溢出/遮挡/越界/占位符）
-& $py -X utf8 'pptx_toolkit/tools\ppt_qc.py' 你的.pptx
+& $py -X utf8 'pptx_lint/tools\ppt_qc.py' 你的.pptx
 ```
 
 | 分数 | 结论 |

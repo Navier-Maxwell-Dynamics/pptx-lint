@@ -1,6 +1,8 @@
-# pptx-toolkit
+# pptx-lint
 
 一套面向中文汇报 PPT 的**质量检查与自动排布**工具，来自实际做汇报被反复打回后沉淀下来的规则与脚本。
+
+> 名字叫 lint，实际不只查错：也能按页型排布（`ppt_plan.py` / `ppt_fill.py`）。
 
 解决的不是"怎么做出好看的 PPT"（这靠审美），而是**做出来的 PPT 有哪些硬伤能被自动查出来**：字号层级、留白率、对比度、文字溢出、图片被遮挡、空洞页、标题是否写成结论、页脚层级、隐私信息。
 
@@ -28,8 +30,8 @@
 
 ```bash
 pip install python-pptx pillow
-git clone https://github.com/<owner>/pptx-toolkit.git
-cd pptx-toolkit
+git clone https://github.com/<owner>/pptx-lint.git
+cd pptx-lint
 ```
 
 需要 Python 3.10+。不依赖 Office 或 PowerShell；纯 python-pptx 解析。
@@ -37,24 +39,24 @@ cd pptx-toolkit
 ## 用法
 
 ```bash
-python pptx_toolkit/tools/ppt_score.py 你的.pptx
-python pptx_toolkit/tools/ppt_qc.py 你的.pptx
-python pptx_toolkit/tools/pt_audit.py 你的.pptx      # 实际文件名 ppt_audit.py
-python pptx_toolkit/tools/ppt_contrast.py 你的.pptx
-python pptx_toolkit/tools/ppt_variety.py 你的.pptx
+python pptx_lint/tools/ppt_score.py 你的.pptx
+python pptx_lint/tools/ppt_qc.py 你的.pptx
+python pptx_lint/tools/pt_audit.py 你的.pptx      # 实际文件名 ppt_audit.py
+python pptx_lint/tools/ppt_contrast.py 你的.pptx
+python pptx_lint/tools/ppt_variety.py 你的.pptx
 ```
 
 一次跑全部（依次执行并汇总）：
 
 ```bash
-python pptx_toolkit/tools/test_ppt_tools.py
+python pptx_lint/tools/test_ppt_tools.py
 ```
 
 ## 示例
 
 ```bash
 python examples/make_demo.py        # 生成 examples/demo.pptx（12 页，含常见硬伤）
-python pptx_toolkit/tools/ppt_qc.py examples/demo.pptx
+python pptx_lint/tools/ppt_qc.py examples/demo.pptx
 ```
 
 ## 文档
@@ -81,7 +83,7 @@ python pptx_toolkit/tools/ppt_qc.py examples/demo.pptx
 
 ## 许可
 
-代码 MIT；文档 CC BY 4.0。引用的第三方脚本与素材各自遵循其原始许可（见 `NOTICE.md`）。
+全仓库 MIT：随便用、随便改、商用也行，保留版权声明即可（详见 `NOTICE.md`）。
 
 ## 来源
 
