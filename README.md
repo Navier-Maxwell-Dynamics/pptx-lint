@@ -1,5 +1,9 @@
 # pptx-lint
 
+[![ci](https://github.com/sea341/pptx-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/sea341/pptx-lint/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+
 中文汇报 PPT 的质检工具：一条命令查出字号、留白、对比度、文字溢出、图片遮挡、空洞页、标题写法、页脚缺失这些问题，并给出具体页码与位置。
 
 > 名字叫 lint，实际不只查错：也能按页型排布（`ppt_plan.py` / `ppt_fill.py`）。

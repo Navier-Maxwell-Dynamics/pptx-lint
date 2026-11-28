@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install python-pptx pillow
+      - name: Build demo deck
+        run: python examples/make_demo.py
+      - name: Syntax check
+        run: |
+          python -m compileall -q pptx_lint examples
+      - name: QC (must pass)
+        run: python pptx_lint/tools/ppt_qc.py examples/demo.pptx
+      - name: Contrast (must pass)
+        run: python pptx_lint/tools/ppt_contrast.py examples/demo.pptx
+      - name: Score (informational)
+        run: python pptx_lint/tools/ppt_score.py examples/demo.pptx || true
+      - name: Variety (informational)
+        run: python pptx_lint/tools/ppt_variety.py examples/demo.pptx || true
+      - name: Audit (informational)
+        run: python pptx_lint/tools/ppt_audit.py examples/demo.pptx || true
