@@ -24,8 +24,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Offline studio demo
         run: |
-          pptx-lint build --template examples/studio-template.pptx --plan examples/studio-plan.json --image 1=assets/studio-cover.jpg --slides 3 --output /tmp/studio-output.pptx
-          pptx-lint check /tmp/studio-output.pptx
+          sottovoce build --template examples/sottovoce-template.pptx --plan examples/sottovoce-demo.json --background assets/sottovoce-cover.jpg --background-page 2=assets/sottovoce-paper.jpg --background-page 3=assets/sottovoce-finale.jpg --copy-style concise --slides 3 --output /tmp/sottovoce-demo.pptx
+          sottovoce check /tmp/sottovoce-demo.pptx
       - name: Lint regression tests
         run: python pptx_lint/tools/test_ppt_tools.py
       - name: Build demo deck

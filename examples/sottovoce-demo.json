@@ -1,0 +1,36 @@
+{
+  "layouts": [
+    {
+      "name": "opening", "sample": 1, "role": "cover",
+      "title": [0.078, 0.33, 0.49, 0.24], "body": [0.08, 0.65, 0.43, 0.12],
+      "foreground": "FFF3E7", "title_font": "Noto Serif SC", "body_font": "DengXian",
+      "title_size": 60, "body_size": 21, "title_bold": false
+    },
+    {
+      "name": "evidence", "sample": 2, "role": "content",
+      "title": [0.355, 0.22, 0.56, 0.18], "body": [0.398, 0.49, 0.52, 0.36],
+      "foreground": "322025", "title_font": "Noto Serif SC", "body_font": "DengXian",
+      "title_size": 39, "body_size": 24, "title_bold": false, "body_gap": 15
+    },
+    {
+      "name": "decision", "sample": 3, "role": "closing", "alignment": "center",
+      "title": [0.17, 0.305, 0.66, 0.21], "body": [0.18, 0.55, 0.64, 0.12],
+      "foreground": "FFF3E7", "title_font": "Noto Serif SC", "body_font": "DengXian",
+      "title_size": 52, "body_size": 21, "title_bold": false
+    }
+  ],
+  "slides": [
+    {
+      "layout": "opening", "title": "校招，先跑一条线", "bullets": ["招聘流程试点"],
+      "speaker_notes": "从一类岗位开始，沿投递、筛选、面试和录用记录候选人流转。试点只建立基线，本次提案没有预设流失率或改善目标。"
+    },
+    {
+      "layout": "evidence", "title": "先看候选人在哪一步离开", "bullets": ["进了多少人", "等了几天", "主动退出还是筛选淘汰"],
+      "speaker_notes": "招聘负责人统一各环节的入组口径。候选人主动退出和团队筛选淘汰分别记录。每周回看等待时间最长的环节，再决定是否优先修改。"
+    },
+    {
+      "layout": "decision", "title": "定一个岗位，跑完一轮", "bullets": ["招聘负责人牵头，首轮结束后复盘"],
+      "speaker_notes": "本次需要确定参与试点的岗位线及其负责人。首轮结束后根据候选人流转和等待记录，决定扩大试点、调整记录项，或继续观察。"
+    }
+  ]
+}

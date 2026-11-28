@@ -6,6 +6,7 @@ from dataclasses import asdict, dataclass
 
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE, PP_PLACEHOLDER
+from pptx.enum.text import PP_ALIGN
 from pptx.oxml.ns import qn
 
 from .providers import StudioError
@@ -18,8 +19,9 @@ DEFAULT_TITLE = (0.07, 0.08, 0.86, 0.2)
 DEFAULT_BODY = (0.07, 0.34, 0.79, 0.51)
 DEFAULT_ART = (0.57, 0.32, 0.36, 0.53)
 SPLIT_BODY = (0.07, 0.34, 0.46, 0.51)
-KEEP_PREFIX = "pptx-lint:keep"
+KEEP_PREFIXES = ("sottovoce:keep", "pptx-lint:keep")
 RELATIONSHIP_ATTRIBUTES = tuple(qn(f"r:{name}") for name in ("id", "embed", "link", "dm", "lo", "qs", "cs"))
+SOURCE_ALIGNMENT = {PP_ALIGN.LEFT: "left", PP_ALIGN.CENTER: "center", PP_ALIGN.RIGHT: "right"}
 
 
 @dataclass(frozen=True)
@@ -32,6 +34,14 @@ class Layout:
     alignment: str = "left"
     foreground: str | None = None
     background: str | None = None
+    role: str = "content"
+    title_font: str | None = None
+    body_font: str | None = None
+    title_size: int = 40
+    body_size: int = 22
+    title_bold: bool = True
+    body_alignment: str | None = None
+    body_gap: int = 10
 
     def to_dict(self):
         return asdict(self)
@@ -69,6 +79,31 @@ def get_color(value, label):
     return value.lstrip("#").upper()
 
 
+def layout_typography(entry, name):
+    values = {}
+    for key in ("title_font", "body_font"):
+        value = entry.get(key)
+        if value is not None and (not isinstance(value, str) or not value.strip() or len(value) > 80
+                                  or any(ord(char) < 32 for char in value)):
+            raise StudioError(f"{name}.{key} 需要有效的字体名")
+        values[key] = value.strip() if value else None
+    for key, default, low, high in (("title_size", 40, 26, 84), ("body_size", 22, 16, 36), ("body_gap", 10, 0, 32)):
+        value = entry.get(key, default)
+        if type(value) is not int or not low <= value <= high:
+            raise StudioError(f"{name}.{key} 需要 {low}–{high} 的整数")
+        values[key] = value
+    values["title_bold"] = entry.get("title_bold", True)
+    if type(values["title_bold"]) is not bool:
+        raise StudioError(f"{name}.title_bold 需要 true 或 false")
+    values["body_alignment"] = entry.get("body_alignment")
+    if values["body_alignment"] not in (None, "left", "center", "right"):
+        raise StudioError(f"{name}.body_alignment 需要 left、center 或 right")
+    values["role"] = entry.get("role", "content")
+    if values["role"] not in ("cover", "content", "closing"):
+        raise StudioError(f"{name}.role 需要 cover、content 或 closing")
+    return values
+
+
 def parse_layouts(data, sample_count, with_images=True):
     entries = data.get("layouts")
     if not isinstance(entries, list) or not 1 <= len(entries) <= 60:
@@ -95,8 +130,9 @@ def parse_layouts(data, sample_count, with_images=True):
         background = get_color(entry.get("background"), f"{name}.background")
         if foreground and background and contrast_ratio(rgb(foreground), rgb(background)) < 4.5:
             raise StudioError(f"{name} 的文字背景对比度小于 4.5:1")
+        typography = layout_typography(entry, name)
         if with_images or image is None:
-            layouts[name] = Layout(name, sample, title, body, image, alignment, foreground, background)
+            layouts[name] = Layout(name, sample, title, body, image, alignment, foreground, background, **typography)
     if not layouts:
         raise StudioError("版式中没有可用于无图模式的选项")
     return layouts
@@ -120,6 +156,16 @@ def text_style(shape):
             if font or color is not None:
                 return font, color
     return None, None
+
+
+def display_style(shape, default_size, minimum, maximum):
+    if shape is not None:
+        for paragraph in shape.text_frame.paragraphs:
+            for run in paragraph.runs:
+                if run.text.strip() and run.font.size:
+                    size = max(minimum, min(maximum, round(run.font.size.pt)))
+                    return size, SOURCE_ALIGNMENT.get(paragraph.alignment), run.font.bold
+    return default_size, None, None
 
 
 def copy_element(element, source_part, target_part):
@@ -166,14 +212,14 @@ class Template:
         preferred_title = next((shape for shape in source.placeholders
                                 if shape.placeholder_format.type in TITLE), None)
         text_shapes = [shape for shape in source.shapes
-                       if not shape.name.startswith(KEEP_PREFIX) and shape.has_text_frame and shape.text.strip()]
+                       if not shape.name.startswith(KEEP_PREFIXES) and shape.has_text_frame and shape.text.strip()]
         text_shapes.sort(key=lambda shape: max((run.font.size.pt for paragraph in shape.text_frame.paragraphs
                                                 for run in paragraph.runs if run.font.size), default=0), reverse=True)
         title = preferred_title if preferred_title is not None else next(iter(text_shapes), None)
         body = next((shape for shape in source.placeholders if shape.placeholder_format.type in BODY), None)
         if body is None:
             body = next((shape for shape in text_shapes if shape.shape_id != title.shape_id), None)
-        picture = next((shape for shape in source.shapes if not shape.name.startswith(KEEP_PREFIX) and (
+        picture = next((shape for shape in source.shapes if not shape.name.startswith(KEEP_PREFIXES) and (
             shape.shape_type == MSO_SHAPE_TYPE.PICTURE
             or (shape.is_placeholder and shape.placeholder_format.type == PP_PLACEHOLDER.PICTURE)
         )), None)
@@ -203,14 +249,14 @@ class Template:
             prefix = f"page-{index}"
             title = detail["title"]
             body = detail["body"]
-            if title and title[2] >= 0.47 and title[3] >= 0.12:
+            if title and title[2] >= 0.26 and title[3] >= 0.09:
                 try:
                     title = rect(title, prefix)
                 except StudioError:
                     title = DEFAULT_TITLE
             else:
                 title = DEFAULT_TITLE
-            if not body or body[2] < 0.45 or body[3] < 0.25:
+            if not body or body[2] < 0.25 or body[3] < 0.09:
                 body = DEFAULT_BODY
             else:
                 try:
@@ -219,7 +265,12 @@ class Template:
                     body = DEFAULT_BODY
             if overlaps(title, body):
                 title, body = DEFAULT_TITLE, DEFAULT_BODY
-            layouts[prefix] = Layout(prefix, index, title, body)
+            source_title, source_body, _ = self._elements(index)
+            title_size, alignment, bold = display_style(source_title, 40, 26, 84)
+            body_size, body_alignment, _ = display_style(source_body, 22, 16, 36)
+            style = dict(title_size=title_size, body_size=body_size, alignment=alignment or "left",
+                         body_alignment=body_alignment, title_bold=bold if bold is not None else True)
+            layouts[prefix] = Layout(prefix, index, title, body, **style)
             if with_images:
                 image_name = prefix + "-image"
                 image_box = detail["image"]
@@ -229,7 +280,7 @@ class Template:
                     except StudioError:
                         image_box = None
                 if image_box and not overlaps(image_box, title) and not overlaps(image_box, body):
-                    layouts[image_name] = Layout(image_name, index, title, body, image_box)
+                    layouts[image_name] = Layout(image_name, index, title, body, image_box, **style)
                 else:
                     layouts[image_name] = Layout(image_name, index, DEFAULT_TITLE, SPLIT_BODY, DEFAULT_ART)
         return layouts
@@ -250,7 +301,22 @@ class Template:
                 return chosen
             return max(((0, 0, 0), (255, 255, 255)), key=lambda color: contrast_ratio(color, background))
 
-        return title_font, body_font or title_font, readable(title_color), readable(body_color)
+        return (layout.title_font or title_font, layout.body_font or body_font or title_font,
+                readable(title_color), readable(body_color))
+
+    def photo_background(self, index):
+        source = self._source(index)
+        layout = self._layout(index)
+        for item in (source, layout, layout.slide_master):
+            background = item._element.cSld.bg
+            if background is None:
+                continue
+            blip = background.find(f".//{qn('a:blip')}")
+            if blip is None:
+                return None
+            rid = blip.get(qn("r:embed"))
+            return item.part.related_part(rid).blob if rid else None
+        return None
 
     def add_slide(self, layout):
         source = self._source(layout.sample)
@@ -265,7 +331,7 @@ class Template:
             if not layout.background and not source.follow_master_background:
                 slide._element.cSld.insert(0, copy_element(source._element.cSld.bg, source.part, slide.part))
             for shape in source.shapes:
-                if shape.name.startswith(KEEP_PREFIX) and shape.shape_type == MSO_SHAPE_TYPE.AUTO_SHAPE:
+                if shape.name.startswith(KEEP_PREFIXES) and shape.shape_type == MSO_SHAPE_TYPE.AUTO_SHAPE:
                     element = copy_element(shape._element, source.part, slide.part)
                     slide.shapes._spTree.insert_element_before(element, "p:extLst")
         return slide
