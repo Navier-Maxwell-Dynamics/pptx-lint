@@ -2,6 +2,9 @@ __pycache__/
 *.pyc
 *.pptx
 !examples/demo.pptx
+!examples/studio-template.pptx
+!examples/studio-output.pptx
+pptx_lint/tools/_qc_fixture.png
 .venv/
 build/
 dist/

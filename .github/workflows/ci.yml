@@ -19,7 +19,15 @@ jobs:
       - name: Install deps
         run: |
           python -m pip install --upgrade pip
-          pip install python-pptx pillow
+          pip install .
+      - name: Studio integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Offline studio demo
+        run: |
+          pptx-lint build --template examples/studio-template.pptx --plan examples/studio-plan.json --image 1=assets/studio-cover.jpg --slides 3 --output /tmp/studio-output.pptx
+          pptx-lint check /tmp/studio-output.pptx
+      - name: Lint regression tests
+        run: python pptx_lint/tools/test_ppt_tools.py
       - name: Build demo deck
         run: python examples/make_demo.py
       - name: Syntax check
